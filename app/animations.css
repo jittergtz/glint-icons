@@ -1,0 +1,522 @@
+/* Gallery tiles use their own hover animation. The studio supplies the selected preset. */
+.icon-preview[data-icon="bell"] { --motion: ring; --motion-duration: .64s; --motion-primary: clink; }
+[data-icon="bell"] .motion-icon { transform-origin: center 18%; }
+.icon-preview[data-icon="zap"] { --motion: charge; --motion-duration: .68s; }
+.icon-preview[data-icon="check"] { --motion: confirm; --motion-primary: draw; }
+.icon-preview[data-icon="heart"] { --motion: heartbeat; }
+.icon-preview[data-icon="download"] { --motion: confirm; --motion-primary: drop; }
+.icon-preview[data-icon="sparkles"] { --motion: shimmer; --motion-primary: twinkle; --motion-secondary: twinkle; }
+.icon-preview[data-icon="sun"] { --motion: sunrise; --motion-primary: twinkle; }
+.icon-preview[data-icon="moon"] { --motion: moonrise; }
+.icon-preview[data-icon="arrow right"] { --motion: nudge; }
+.icon-preview[data-icon="refresh"] { --motion: refresh; --motion-duration: .65s; }
+.icon-preview[data-icon="search"] { --motion: search-scan; }
+.icon-preview[data-icon="plus"] { --motion: confirm; }
+.icon-preview[data-icon="x"] { --motion: x-shrink; }
+.icon-preview[data-icon="chevron down"] { --motion: chevron-nod; }
+.icon-preview[data-icon="menu"] {
+  --motion: rest;
+  --motion-primary: menu-nudge;
+  --motion-secondary: menu-nudge-middle;
+  --motion-accent: menu-nudge-last;
+  --motion-duration: .63s;
+}
+.icon-preview[data-icon="ellipsis"] {
+  --motion: rest;
+  --motion-primary: dot-pulse-first;
+  --motion-secondary: dot-pulse-middle;
+  --motion-accent: dot-pulse-last;
+}
+.icon-preview[data-icon="settings"] { --motion: sun-turn; }
+.icon-preview[data-icon="copy"] { --motion: rest; --motion-primary: copy-lift; }
+.icon-preview[data-icon="pencil"] { --motion: zap-tilt; }
+.icon-preview[data-icon="trash"] { --motion: rest; --motion-primary: trash-lid-lift; }
+
+[data-motion-part] { transform-box: fill-box; transform-origin: center; }
+[data-motion-effect] { opacity: 0; }
+.bell-wave { transform-box: view-box; transform-origin: 12px 8px; }
+.trash-lid { transform-box: view-box; transform-origin: 4px 6px; }
+
+.icon-preview[data-icon="zap"]:is(:focus-visible, :active) .motion-icon {
+  color: var(--glow);
+  filter: drop-shadow(0 0 5px var(--glow));
+}
+
+@media (hover: hover) {
+  .icon-preview[data-icon="zap"]:hover .motion-icon {
+    color: var(--glow);
+    filter: drop-shadow(0 0 5px var(--glow));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon-preview[data-icon="zap"] .motion-icon { transition: filter .24s ease, color .24s ease; }
+
+  .motion-icon, .motion-icon [data-motion-part] {
+    animation-duration: var(--duration);
+    animation-timing-function: ease-out;
+  }
+
+  .motion-icon { animation-name: var(--playing-motion, none); }
+  .motion-icon [data-motion-part="primary"] { animation-name: var(--playing-primary, none); }
+  .motion-icon [data-motion-part="secondary"] { animation-name: var(--playing-secondary, none); }
+  .motion-icon [data-motion-part="accent"] { animation-name: var(--playing-accent, none); }
+
+  .motion-icon[data-replay] {
+    --playing-motion: var(--motion);
+    --playing-primary: var(--motion-primary, none);
+    --playing-secondary: var(--motion-secondary, none);
+    --playing-accent: var(--motion-accent, none);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.icon-preview, .studio-preview[data-trigger="hover"]):hover .motion-icon {
+    --playing-motion: var(--motion);
+    --playing-primary: var(--motion-primary, none);
+    --playing-secondary: var(--motion-secondary, none);
+    --playing-accent: var(--motion-accent, none);
+  }
+}
+
+@keyframes ring {
+  18% { transform: rotate(-15deg); }
+  38% { transform: rotate(12deg); }
+  58% { transform: rotate(-7deg); }
+  77% { transform: rotate(4deg); }
+}
+@keyframes bell-jiggle {
+  22% { transform: rotate(-9deg); }
+  47% { transform: rotate(6deg); }
+  72% { transform: rotate(-3deg); }
+}
+@keyframes bell-tap {
+  28% { transform: translateY(7%) scale(.94); }
+  62% { transform: translateY(-3%) scale(1.02); }
+}
+@keyframes bell-double-ring {
+  11%, 59% { transform: rotate(-21deg); }
+  23%, 71% { transform: rotate(17deg); }
+  34%, 83% { transform: rotate(-7deg); }
+  44%, 94% { transform: rotate(2deg); }
+  50% { transform: rotate(0); }
+}
+@keyframes bell-double-clink {
+  18%, 66% { transform: translateX(1.7px); }
+  31%, 78% { transform: translateX(-1.2px); }
+  48% { transform: translateX(0); }
+}
+@keyframes bell-ripple-ring {
+  18% { transform: rotate(-24deg) scale(1.06); }
+  35% { transform: rotate(16deg) scale(1.04); }
+  53% { transform: rotate(-8deg); }
+  71% { transform: rotate(4deg); }
+}
+@keyframes bell-wave-inner {
+  11% { opacity: 0; transform: scale(.86); }
+  28% { opacity: .85; }
+  68% { opacity: 0; transform: scale(1.19); }
+}
+@keyframes bell-wave-outer {
+  26% { opacity: 0; transform: scale(.9); }
+  44% { opacity: .62; }
+  83% { opacity: 0; transform: scale(1.22); }
+}
+@keyframes clink {
+  26% { transform: translateX(1px); }
+  47% { transform: translateX(-1px); }
+}
+@keyframes charge {
+  34% { transform: scale(1.13); }
+  76% { transform: scale(.99); }
+}
+@keyframes confirm { 45% { transform: scale(1.1); } }
+@keyframes draw {
+  0% { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  85%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes heartbeat {
+  23% { transform: scale(1.25); }
+  42% { transform: scale(.97); }
+  65% { transform: scale(1.12); }
+}
+@keyframes drop {
+  24% { transform: translateY(-4px); }
+  62% { transform: translateY(3px); }
+}
+@keyframes shimmer { 45% { transform: rotate(10deg) scale(1.09); } }
+@keyframes twinkle { 40% { opacity: .24; } 70% { opacity: 1; } }
+@keyframes sunrise { 45% { transform: rotate(24deg) scale(1.14); } }
+@keyframes moonrise { 48% { transform: translateY(-3px) rotate(-13deg); } }
+@keyframes nudge {
+  35% { transform: translateX(4px); }
+  65% { transform: translateX(-1px); }
+}
+@keyframes refresh { to { transform: rotate(360deg); } }
+
+/* A wrapper timeline keeps replay cleanup consistent for presets that move only SVG parts. */
+@keyframes rest { from, to { transform: none; } }
+
+@keyframes zap-tilt {
+  33% { transform: rotate(-13deg) translateY(-4%); }
+  65% { transform: rotate(5deg); }
+}
+@keyframes zap-surge {
+  12% { transform: translateX(-8%) skewX(-11deg) scale(.88, 1.1); }
+  31% { transform: translateX(9%) skewX(13deg) scale(1.28, .92); }
+  48% { transform: translateX(-5%) skewX(-7deg) scale(1.05); }
+  68% { transform: translateX(2%) scale(1.12); }
+}
+@keyframes trace-settle {
+  0%, 48% { transform: scale(.94); }
+  68% { transform: scale(1.11); }
+}
+@keyframes trace-stroke {
+  0% { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  61%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes trace-stroke-late {
+  0%, 32% { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  69%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes check-nod {
+  38% { transform: translateY(5%) rotate(-8deg); }
+  70% { transform: translateY(-2%) rotate(3deg); }
+}
+@keyframes check-stamp {
+  0% { opacity: .45; transform: translateY(-27%) scale(1.34); }
+  31% { opacity: 1; transform: translateY(7%) scale(.89, .77); }
+  54% { transform: translateY(-6%) scale(1.11); }
+  72% { transform: scale(.96); }
+}
+@keyframes draw-pop {
+  0%, 51% { transform: scale(.86) rotate(-5deg); }
+  68% { transform: scale(1.25) rotate(3deg); }
+  84% { transform: scale(.95); }
+}
+@keyframes expand-halo {
+  0%, 24% { opacity: 0; transform: scale(.48); }
+  38% { opacity: .62; }
+  86%, 100% { opacity: 0; transform: scale(1.45); }
+}
+@keyframes expand-halo-late {
+  0%, 41% { opacity: 0; transform: scale(.55); }
+  57% { opacity: .42; }
+  100% { opacity: 0; transform: scale(1.52); }
+}
+
+@keyframes heart-pulse { 40% { transform: scale(1.11); } }
+@keyframes heart-sway {
+  29% { transform: rotate(-9deg); }
+  60% { transform: rotate(6deg); }
+}
+@keyframes heart-bloom {
+  18% { transform: scale(.86); }
+  37% { transform: scale(1.23); }
+  65% { transform: scale(1.06); }
+}
+
+@keyframes tray-tap {
+  34% { transform: translateY(2px) scaleX(1.05); }
+  65% { transform: translateY(-.5px); }
+}
+@keyframes download-land {
+  17% { transform: translateY(-4px); }
+  44% { transform: translateY(5px) scaleY(.8); }
+  62% { transform: translateY(-1px); }
+}
+@keyframes tray-rebound {
+  0%, 38% { transform: none; }
+  47% { transform: translateY(2.5px) scaleX(1.13); }
+  67% { transform: translateY(-1.4px) scaleX(.94); }
+}
+@keyframes tray-rise {
+  0%, 34% { opacity: .32; transform: translateY(4px); }
+  67% { opacity: 1; transform: translateY(-1px); }
+}
+
+@keyframes sparkle-burst {
+  24% { transform: scale(.79) rotate(-9deg); }
+  48% { transform: scale(1.24) rotate(12deg); }
+  75% { transform: scale(.96) rotate(-3deg); }
+}
+@keyframes sparkle-out-right {
+  22% { transform: translate(-2px, 2px) scale(.6); }
+  46% { transform: translate(4px, -4px) scale(1.28); }
+  72% { transform: translate(2px, -2px); }
+}
+@keyframes sparkle-out-left {
+  22% { transform: translate(2px, -2px) scale(.6); }
+  46% { transform: translate(-4px, 4px) scale(1.28); }
+  72% { transform: translate(-2px, 2px); }
+}
+@keyframes sparkle-cascade {
+  18% { transform: rotate(-10deg) scale(.96); }
+  58% { transform: rotate(19deg) scale(1.05); }
+}
+@keyframes sparkle-early {
+  22% { opacity: .22; transform: scale(.65); }
+  42% { opacity: 1; transform: scale(1.25); }
+  68% { transform: none; }
+}
+@keyframes sparkle-late {
+  49% { opacity: .22; transform: scale(.65); }
+  69% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes sun-turn { 44% { transform: rotate(24deg); } }
+@keyframes sun-brighten {
+  21% { opacity: .48; transform: scale(.92); }
+  55% { opacity: 1; transform: scale(1.13); }
+}
+@keyframes sun-lift {
+  0%, 17% { transform: translateY(24%) scale(.88); }
+  61% { transform: translateY(-12%) scale(1.1); }
+}
+@keyframes sun-ray-rise {
+  0%, 23% { opacity: .12; transform: scale(.63); }
+  62% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes sun-ray-turn {
+  22% { transform: rotate(-13deg) scale(.9); }
+  57% { transform: rotate(36deg) scale(1.22); }
+}
+
+@keyframes moon-drift { 45% { transform: translateY(-9%); } }
+@keyframes moon-tilt {
+  31% { transform: rotate(-14deg); }
+  65% { transform: rotate(5deg); }
+}
+@keyframes moon-orbit {
+  22% { transform: translate(15%, -12%) rotate(12deg); }
+  48% { transform: translate(0, -25%) rotate(-9deg); }
+  73% { transform: translate(-14%, -11%) rotate(-13deg); }
+}
+@keyframes moon-lift {
+  0%, 14% { transform: translateY(22%) rotate(-18deg); }
+  62% { transform: translateY(-11%) rotate(7deg); }
+}
+@keyframes moon-star {
+  20% { opacity: 0; transform: scale(.3); }
+  49% { opacity: .9; transform: scale(1.12); }
+  82% { opacity: 0; transform: scale(.75); }
+}
+@keyframes moon-star-late {
+  40% { opacity: 0; transform: scale(.3); }
+  68% { opacity: .82; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(.75); }
+}
+
+@keyframes arrow-tip {
+  33% { transform: scaleY(.65); }
+  61% { transform: scaleY(1.12); }
+}
+@keyframes arrow-dash {
+  18% { transform: translateX(-13%); }
+  44% { opacity: 0; transform: translateX(38%); }
+  45% { opacity: 0; transform: translateX(-35%); }
+  75% { opacity: 1; transform: translateX(8%); }
+}
+@keyframes arrow-release {
+  0%, 63% { transform: translateX(-6%); }
+  79% { transform: translateX(17%); }
+}
+
+@keyframes refresh-pulse {
+  31% { transform: scale(.87) rotate(-8deg); }
+  63% { transform: scale(1.07); }
+}
+@keyframes refresh-double {
+  43% { transform: rotate(360deg) scale(1.13); }
+  51% { transform: rotate(365deg); }
+  100% { transform: rotate(720deg); }
+}
+@keyframes refresh-rewind {
+  15% { transform: rotate(18deg); }
+  78% { transform: rotate(-375deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+@keyframes search-scan {
+  34% { transform: translate(-7%, -4%) rotate(-8deg); }
+  68% { transform: translate(4%, 2%) rotate(3deg); }
+}
+@keyframes search-sweep {
+  20% { transform: translate(-18%, -8%) rotate(-14deg); }
+  53% { transform: translate(16%, -11%) rotate(13deg) scale(1.05); }
+  78% { transform: translate(6%, 3%) rotate(5deg); }
+}
+@keyframes search-find {
+  0%, 24% { transform: translate(-8%, -6%) scale(.88); }
+  43% { transform: translate(2%, 1%) scale(1.19); }
+  70% { transform: scale(.98); }
+}
+@keyframes plus-turn {
+  84%, 100% { transform: rotate(90deg); }
+}
+@keyframes plus-spring {
+  17% { transform: scale(.72) rotate(-12deg); }
+  43% { transform: scale(1.28) rotate(9deg); }
+  67% { transform: scale(.91) rotate(-4deg); }
+  83% { transform: scale(1.06); }
+}
+
+@keyframes x-shrink {
+  38% { transform: scale(.82); }
+  72% { transform: scale(1.04); }
+}
+@keyframes x-close-right {
+  0% { opacity: .45; transform: translate(4px, -4px) scale(.79); }
+  57% { opacity: 1; transform: translate(-.8px, .8px); }
+}
+@keyframes x-close-left {
+  0% { opacity: .45; transform: translate(-4px, -4px) scale(.79); }
+  57% { opacity: 1; transform: translate(.8px, .8px); }
+}
+@keyframes x-snap {
+  18% { transform: rotate(-23deg) scale(1.16); }
+  48% { transform: rotate(13deg) scale(.68); }
+  70% { transform: rotate(-4deg) scale(1.12); }
+}
+
+@keyframes chevron-nod {
+  44% { transform: translateY(12%); }
+  72% { transform: translateY(-3%); }
+}
+@keyframes chevron-drop {
+  18% { transform: translateY(-18%); }
+  42% { transform: translateY(26%) scaleY(.77); }
+  64% { transform: translateY(-9%) scaleY(1.06); }
+  82% { transform: translateY(3%); }
+}
+@keyframes chevron-flip {
+  25% { transform: rotate(180deg) translateY(-5%); }
+  49% { transform: rotate(180deg); }
+  86%, 100% { transform: rotate(360deg); }
+}
+
+@keyframes menu-nudge { 26% { transform: translateX(2px); } 58% { transform: none; } }
+@keyframes menu-nudge-middle { 42% { transform: translateX(2px); } 74% { transform: none; } }
+@keyframes menu-nudge-last { 58% { transform: translateX(2px); } 90% { transform: none; } }
+@keyframes menu-squeeze { 44% { transform: scaleY(.76); } }
+@keyframes menu-wave { 38% { transform: rotate(-6deg); } 74% { transform: rotate(3deg); } }
+@keyframes menu-wave-top {
+  27% { transform: translateX(-4px) scaleX(.75); }
+  63% { transform: translateX(2px) scaleX(1.08); }
+}
+@keyframes menu-wave-middle {
+  36% { transform: translateX(4px) scaleX(1.08); }
+  72% { transform: translateX(-2px) scaleX(.83); }
+}
+@keyframes menu-wave-bottom {
+  48% { transform: translateX(-4px) scaleX(.75); }
+  81% { transform: translateX(2px); }
+}
+@keyframes menu-stack-top {
+  37% { transform: translateY(5px) scaleX(.65); }
+  67% { transform: translateY(-1px) scaleX(1.05); }
+}
+@keyframes menu-stack-bottom {
+  37% { transform: translateY(-5px) scaleX(.65); }
+  67% { transform: translateY(1px) scaleX(1.05); }
+}
+
+@keyframes dot-pulse-first { 27% { transform: scale(1.45); } 52% { transform: none; } }
+@keyframes dot-pulse-middle { 43% { transform: scale(1.45); } 68% { transform: none; } }
+@keyframes dot-pulse-last { 59% { transform: scale(1.45); } 84% { transform: none; } }
+@keyframes dot-hop-first {
+  23% { transform: translateY(-4px) scaleY(1.16); }
+  47% { transform: scaleY(.71); }
+  67% { transform: none; }
+}
+@keyframes dot-hop-middle {
+  39% { transform: translateY(-4px) scaleY(1.16); }
+  63% { transform: scaleY(.71); }
+  83% { transform: none; }
+}
+@keyframes dot-hop-last {
+  55% { transform: translateY(-4px) scaleY(1.16); }
+  79% { transform: scaleY(.71); }
+}
+@keyframes dot-spread-left {
+  38% { transform: translateX(-4px) scale(1.21); }
+  69% { transform: translateX(.8px); }
+}
+@keyframes dot-spread-right {
+  38% { transform: translateX(4px) scale(1.21); }
+  69% { transform: translateX(-.8px); }
+}
+
+@keyframes gear-crank {
+  22% { transform: rotate(22deg); }
+  46% { transform: rotate(65deg); }
+  56% { transform: rotate(58deg); }
+  89%, 100% { transform: rotate(120deg); }
+}
+@keyframes gear-recalibrate {
+  19% { transform: rotate(-38deg) scale(.88); }
+  42% { transform: rotate(-75deg) scale(1.15); }
+  71% { transform: rotate(13deg) scale(1.04); }
+}
+
+@keyframes copy-lift {
+  39% { transform: translate(1.5px, -1.5px); }
+  73% { transform: translate(-.25px, .25px); }
+}
+@keyframes copy-nudge { 40% { transform: translate(-1.8px, -1.8px); } }
+@keyframes copy-front-out {
+  36% { transform: translate(3.7px, 3px) rotate(9deg); }
+  69% { transform: translate(-.7px, -.7px) rotate(-2deg); }
+}
+@keyframes copy-back-out {
+  36% { transform: translate(-3px, -2.5px) rotate(-8deg); }
+  69% { transform: translate(.7px, .7px); }
+}
+@keyframes copy-stamp {
+  0% { opacity: .65; transform: translate(4px, -4px) scale(1.23); }
+  36% { opacity: 1; transform: translate(-.5px, 1px) scale(.91, .8); }
+  63% { transform: translate(0, -.5px) scale(1.06); }
+}
+
+@keyframes pencil-nudge {
+  41% { transform: translate(-7%, 7%) rotate(-3deg); }
+  71% { transform: translate(2%, -2%); }
+}
+@keyframes pencil-write {
+  17% { transform: translate(-6%, 5%) rotate(-13deg); }
+  44% { transform: translate(13%, 5%) rotate(-9deg); }
+  63% { transform: translate(25%, 1%) rotate(-11deg); }
+  81% { transform: translate(5%, -6%) rotate(4deg); }
+}
+@keyframes pencil-mark {
+  0%, 21% { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  37% { opacity: .75; }
+  66% { opacity: .75; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes trash-lid-lift {
+  34% { transform: translateY(-1.8px); }
+  68% { transform: translateY(.3px); }
+}
+@keyframes trash-lid-open {
+  29% { transform: translateY(-1px) rotate(-24deg); }
+  48% { transform: translateY(-1px) rotate(-21deg); }
+  73% { transform: translateY(.5px) rotate(3deg); }
+}
+@keyframes trash-lid-hold {
+  21%, 59% { transform: translateY(-2px) rotate(-25deg); }
+  78% { transform: translateY(.5px) rotate(3deg); }
+}
+@keyframes trash-body-catch {
+  0%, 50% { transform: none; }
+  66% { transform: translateY(1.8px) scaleX(1.09); }
+  84% { transform: translateY(-.7px) scaleX(.98); }
+}
+@keyframes trash-scrap {
+  20% { opacity: 0; transform: translate(2px, -9px) rotate(-24deg); }
+  34% { opacity: .9; transform: translate(1px, -6px) rotate(18deg); }
+  55% { opacity: .72; transform: translateY(4px) rotate(85deg); }
+  72%, 100% { opacity: 0; transform: translateY(8px) scale(.7); }
+}
