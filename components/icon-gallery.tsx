@@ -9,6 +9,7 @@ const defaultSettings: StudioSettings = {
   speed: 1,
   trigger: "hover",
   glow: false,
+  glowTrigger: "always",
   glowIntensity: 60,
   glowColor: "",
   color: "",

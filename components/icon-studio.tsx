@@ -4,10 +4,17 @@ import { useState, type CSSProperties } from "react";
 import { animationPresets } from "./animation-presets";
 import { GlintIcon, type IconName } from "./icons";
 
+const glowTriggers = [
+  ["always", "Always"],
+  ["hover", "Hover"],
+  ["click", "Click"],
+] as const;
+
 export type StudioSettings = {
   speed: number;
   trigger: "hover" | "click";
   glow: boolean;
+  glowTrigger: (typeof glowTriggers)[number][0];
   glowIntensity: number;
   glowColor: string;
   color: string;
@@ -23,13 +30,15 @@ type IconStudioProps = {
 };
 
 export function IconStudio({ name, settings, onChange, onReset }: IconStudioProps) {
-  const [plays, setPlays] = useState(0);
-  const { speed, trigger, glow, glowIntensity, glowColor, color, strokeWidth } = settings;
+  const [play, setPlay] = useState({ count: 0, clickGlow: false });
+  const { speed, trigger, glow, glowTrigger, glowIntensity, glowColor, color, strokeWidth } = settings;
   const groups = animationPresets[name];
   const preset = [...groups.Minimal, ...groups.Elaborate].find(({ id }) => id === settings.animation) ?? groups.Minimal[0];
 
-  function replay() {
-    setPlays((count) => count + 1);
+  const activeGlowTrigger = glow && glowIntensity > 0 ? glowTrigger : undefined;
+
+  function replay(clickGlow = false) {
+    setPlay(({ count }) => ({ count: count + 1, clickGlow }));
   }
 
   const previewStyle = {
@@ -53,18 +62,21 @@ export function IconStudio({ name, settings, onChange, onReset }: IconStudioProp
           className="studio-preview"
           data-icon={name.toLowerCase()}
           data-trigger={trigger}
-          data-glow={glow && glowIntensity > 0}
+          data-glow-trigger={activeGlowTrigger}
           style={previewStyle}
           aria-label={`Replay ${name} animation`}
-          onClick={replay}
+          onClick={() => replay(activeGlowTrigger === "click")}
         >
           <span
-            key={plays}
+            key={play.count}
             className="motion-icon"
-            data-replay={plays > 0 ? "" : undefined}
+            data-replay={play.count > 0 ? "" : undefined}
+            data-click-glow={play.clickGlow ? "" : undefined}
             onAnimationEnd={(event) => {
               if (event.target === event.currentTarget) {
                 delete event.currentTarget.dataset.replay;
+              } else if (event.animationName === "studio-click-glow") {
+                delete event.currentTarget.dataset.clickGlow;
               }
             }}
           >
@@ -138,6 +150,24 @@ export function IconStudio({ name, settings, onChange, onReset }: IconStudioProp
 
         {glow && (
           <>
+            <fieldset className="studio-control">
+              <legend className="sr-only">Glow timing</legend>
+              <span aria-hidden="true">Glow timing</span>
+              <div className="studio-segmented">
+                {glowTriggers.map(([value, label]) => (
+                  <label key={value}>
+                    <input
+                      type="radio"
+                      name="studio-glow-trigger"
+                      checked={glowTrigger === value}
+                      onChange={() => onChange({ ...settings, glowTrigger: value })}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
             <div className="studio-control studio-slider">
               <div className="studio-control-heading">
                 <label htmlFor="studio-glow-intensity">Glow intensity</label>

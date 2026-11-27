@@ -185,13 +185,31 @@ button { color: inherit; font: inherit; }
   cursor: pointer;
 }
 .studio-preview .motion-icon { width: clamp(62px, 11vw, 94px); }
-.studio-preview svg { overflow: visible; }
-.studio-preview[data-glow="true"] svg {
+.studio-preview svg {
+  overflow: visible;
+  filter: var(--visible-glow, none);
+}
+.studio-preview[data-glow-trigger] {
   --glow-hue: var(--custom-glow-color, var(--glow));
   --glow-tint: color-mix(in srgb, var(--glow-hue) calc(var(--glow-strength) * 100%), transparent);
-  filter: drop-shadow(0 0 calc(var(--glow-strength) * 8px) var(--glow-tint))
+  --studio-glow-filter: drop-shadow(0 0 calc(var(--glow-strength) * 8px) var(--glow-tint))
     drop-shadow(0 0 calc(var(--glow-strength) * 20px) var(--glow-tint));
 }
+.studio-preview[data-glow-trigger="always"] svg { --visible-glow: var(--studio-glow-filter); }
+.studio-preview[data-glow-trigger="click"] svg { --click-glow: var(--studio-glow-filter); }
+
+@media (hover: hover) {
+  .studio-preview[data-glow-trigger="hover"]:hover svg { --visible-glow: var(--studio-glow-filter); }
+}
+
+.studio-preview .motion-icon[data-click-glow] svg {
+  animation: studio-click-glow var(--duration) step-end;
+}
+@keyframes studio-click-glow {
+  from { filter: var(--click-glow, var(--visible-glow, none)); }
+  to { filter: var(--visible-glow, none); }
+}
+
 .studio-play-hint {
   position: absolute;
   inset: auto 12px 13px;
